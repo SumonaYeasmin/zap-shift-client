@@ -9,6 +9,8 @@ import AuthLayout from "../layout/AuthLayout/AuthLayout";
 import Login from "../pages/Authentication/Login/Login";
 import Register from "../pages/Authentication/Register/Register";
 import Coverage from "../pages/Coverage/Coverage";
+import PrivateRoute from "../routes/PrivateRoute";
+import SendParcel from "../pages/SendParcel/SendParcel";
 
 
 export const router = createBrowserRouter([
@@ -24,6 +26,12 @@ export const router = createBrowserRouter([
         path: 'coverage',
         Component: Coverage,
         loader: ()=> fetch('./serviceCenter.json')
+      },
+      {
+        path:'sendParcel',
+        element: <PrivateRoute><SendParcel></SendParcel></PrivateRoute>,
+        loader: ()=> fetch('./serviceCenter.json')
+
       }
     ]
   },
