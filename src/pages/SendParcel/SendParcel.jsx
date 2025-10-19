@@ -102,22 +102,30 @@ const SendParcel = () => {
                 };
 
                 console.log("Ready for payment:", parcelData);
-                
+
                 axiosSecure.post('/parcels', parcelData)
                     .then(res => {
                         console.log(res.data);
                         if (res.data.insertedId) {
-                            // TODO: redirect to a payment page 
                             Swal.fire({
-                                title: "Redirecting...",
-                                text: "Proceeding to payment gateway.",
+                                title: "✅ Parcel Sent Successfully!",
+                                text: "Your parcel has been added to My Parcels.",
                                 icon: "success",
                                 timer: 1500,
                                 showConfirmButton: false,
                             });
+                           
                         }
                     })
-                
+                    .catch(err => {
+                        console.error(err);
+                        Swal.fire({
+                            title: "❌ Failed to send parcel",
+                            text: "Please try again later.",
+                            icon: "error",
+                        });
+                    });
+
             }
         });
     };
